@@ -555,6 +555,255 @@ tbody tr:hover td { background: #f8f7f3; }
 .spin { display: inline-block; width: 13px; height: 13px; border: 2px solid var(--line); border-top-color: var(--primary); border-radius: 50%; animation: spin .7s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* Pet room and daily learning game */
+.game-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.game-page-head h1 { margin: 0 0 4px; }
+.coin-wallet {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid #e3d4ba;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: #745a36;
+  font-size: 15px;
+  font-weight: 600;
+}
+.coin-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #d6ad61;
+  box-shadow: inset 0 0 0 3px #f1d7a4;
+}
+.coin-gain { animation: coin-bounce .45s ease; }
+@keyframes coin-bounce {
+  50% { transform: translateY(-4px) scale(1.04); }
+}
+.game-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(300px, .8fr);
+  gap: 18px;
+  align-items: start;
+}
+.game-room-card, .game-side-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+.game-room-card { padding: 14px; }
+.game-room {
+  position: relative;
+  min-height: 430px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f1dfca;
+}
+.game-room::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 63%;
+  background: #f2e3d1;
+}
+.game-room::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 37%;
+  background: #cba77a;
+  border-top: 5px solid #b48d63;
+}
+.room-window {
+  position: absolute;
+  top: 42px;
+  right: 44px;
+  width: 180px;
+  height: 132px;
+  overflow: hidden;
+  border: 9px solid #fdf8ef;
+  border-radius: 8px;
+  background: #9fcae0;
+  box-shadow: 0 0 0 1px #d8c9b8;
+}
+.room-window::before, .room-window::after {
+  content: "";
+  position: absolute;
+  background: #fdf8ef;
+  z-index: 2;
+}
+.room-window::before { left: 50%; top: 0; bottom: 0; width: 6px; }
+.room-window::after { top: 50%; right: 0; left: 0; height: 6px; }
+.window-sky { position: absolute; inset: 0; background: #9fcae0; }
+.window-cloud {
+  position: absolute;
+  width: 34px;
+  height: 8px;
+  border-radius: 8px;
+  background: #f5fbfd;
+}
+.window-cloud::before { content: ""; position: absolute; width: 18px; height: 12px; left: 8px; top: -8px; border-radius: 10px; background: inherit; }
+.window-cloud.cloud-one { top: 32px; left: 24px; }
+.window-cloud.cloud-two { top: 78px; right: 28px; transform: scale(.8); }
+.room-bed {
+  position: absolute;
+  left: 42px;
+  bottom: 105px;
+  width: 250px;
+  height: 103px;
+  z-index: 3;
+  border: 6px solid #7d5d50;
+  border-radius: 12px 12px 5px 5px;
+  background: #c8887d;
+}
+.room-bed::before { content: ""; position: absolute; left: -8px; right: -8px; bottom: -24px; height: 20px; border-radius: 4px; background: #7d5d50; }
+.bed-pillow { position: absolute; left: 14px; top: 12px; width: 78px; height: 53px; border-radius: 12px; background: #fff7eb; box-shadow: inset -7px 0 0 #e9dece; }
+.bed-blanket { position: absolute; right: 10px; top: 9px; width: 141px; height: 77px; border-radius: 10px; background: #e2b3a4; box-shadow: inset 0 -11px 0 #cf9588; }
+.room-rug {
+  position: absolute;
+  left: 315px;
+  bottom: 45px;
+  width: 245px;
+  height: 92px;
+  z-index: 2;
+  border-radius: 50%;
+  background: #e8d3a8;
+  box-shadow: inset 0 0 0 8px #d4bc8b;
+}
+.room-desk {
+  position: absolute;
+  right: 52px;
+  bottom: 111px;
+  width: 238px;
+  height: 32px;
+  z-index: 4;
+  border-radius: 4px;
+  background: #916849;
+  box-shadow: inset 0 -8px 0 #725238, 0 70px 0 -60px #725238;
+}
+.room-desk::before, .room-desk::after {
+  content: "";
+  position: absolute;
+  bottom: -73px;
+  width: 13px;
+  height: 75px;
+  background: #725238;
+}
+.room-desk::before { left: 20px; }
+.room-desk::after { right: 20px; }
+.desk-lamp { position: absolute; left: 23px; top: -53px; width: 8px; height: 50px; background: #5c6670; }
+.desk-lamp::before { content: ""; position: absolute; top: -5px; left: -15px; width: 39px; height: 20px; clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); background: #e8bd65; }
+.desk-book { position: absolute; right: 31px; top: -14px; width: 55px; height: 15px; border-radius: 2px; background: #7490a8; box-shadow: inset -5px 0 0 #526c84; }
+.room-chair {
+  position: absolute;
+  right: 126px;
+  bottom: 55px;
+  width: 80px;
+  height: 92px;
+  z-index: 5;
+  border-radius: 10px 10px 4px 4px;
+  background: #7891a2;
+  box-shadow: inset 0 -9px 0 #5f7686;
+}
+.room-chair::before, .room-chair::after { content: ""; position: absolute; bottom: -28px; width: 9px; height: 31px; background: #5c6770; }
+.room-chair::before { left: 13px; }
+.room-chair::after { right: 13px; }
+.room-plant {
+  position: absolute;
+  left: 318px;
+  bottom: 104px;
+  z-index: 3;
+  width: 75px;
+  height: 108px;
+}
+.plant-pot { position: absolute; right: 12px; bottom: 0; width: 47px; height: 43px; border-radius: 5px 5px 14px 14px; background: #b87558; }
+.plant-leaf { position: absolute; width: 35px; height: 61px; border-radius: 80% 10% 80% 10%; background: #739368; transform-origin: bottom center; }
+.plant-leaf.one { left: 2px; bottom: 37px; transform: rotate(-24deg); }
+.plant-leaf.two { right: 5px; bottom: 41px; transform: rotate(24deg); }
+.game-pet-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  z-index: 8;
+  width: 205px;
+  height: 205px;
+  margin-left: -102px;
+  transform-origin: bottom center;
+  animation: pet-breathe 2.8s ease-in-out infinite;
+}
+.game-pet { width: 100%; height: 100%; display: block; }
+.game-room[data-action="study"] .game-pet-wrap { left: 58%; bottom: 76px; transform: scale(.78); animation: pet-study 2s ease-in-out infinite; }
+.game-room[data-action="sleep"] .game-pet-wrap { transform: rotate(-10deg) scale(.9); animation: pet-sleep 3s ease-in-out infinite; }
+.game-room[data-action="happy"] .game-pet-wrap,
+.game-room[data-action="play"] .game-pet-wrap { animation: pet-happy .42s ease-in-out 4; }
+.game-room[data-action="eat"] .game-pet-wrap { animation: pet-eat .6s ease-in-out infinite; }
+.game-room[data-action="read"] .game-pet-wrap { bottom: 60px; transform: translateX(-155px) scale(.82); }
+@keyframes pet-breathe { 50% { transform: translateY(-3px); } }
+@keyframes pet-study { 50% { transform: scale(.78) translateY(-4px); } }
+@keyframes pet-sleep { 50% { transform: rotate(-10deg) scale(.9) translateY(2px); } }
+@keyframes pet-happy { 50% { transform: translateY(-13px) rotate(3deg); } }
+@keyframes pet-eat { 50% { transform: translateY(3px) scale(.98); } }
+.pet-speech {
+  position: absolute;
+  top: 28px;
+  left: 34%;
+  z-index: 9;
+  max-width: 270px;
+  padding: 9px 12px;
+  border: 1px solid #d9cbb8;
+  border-radius: 12px;
+  background: #fffaf2;
+  color: var(--text-soft);
+  font-size: 13px;
+  box-shadow: var(--shadow-1);
+}
+.pet-speech::after { content: ""; position: absolute; left: 24px; bottom: -8px; width: 14px; height: 14px; border-right: 1px solid #d9cbb8; border-bottom: 1px solid #d9cbb8; background: #fffaf2; transform: rotate(45deg); }
+.study-indicator { position: absolute; left: 18px; top: 18px; z-index: 10; padding: 4px 9px; border-radius: var(--radius-full); background: var(--primary); color: #fff; font-size: 12px; }
+.pet-interactions { display: flex; flex-wrap: wrap; gap: 8px; padding: 13px 2px 1px; }
+.game-side-column { display: grid; gap: 16px; }
+.game-side-card { padding: 18px; }
+.game-side-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.game-side-head h2 { margin: 0; font-size: 20px; }
+.pet-state-list { display: grid; gap: 10px; }
+.pet-state-row { display: grid; grid-template-columns: 38px 1fr 30px; align-items: center; gap: 8px; color: var(--text-soft); font-size: 13px; }
+.pet-state-row strong { text-align: right; font-size: 12px; color: var(--text); }
+.level-row { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 15px 0 7px; }
+.daily-panel { padding-bottom: 16px; }
+.task-list { display: grid; gap: 8px; }
+.daily-task { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); }
+.daily-task-copy { min-width: 0; flex: 1; }
+.task-name { color: var(--text); font-size: 13px; font-weight: 500; }
+.task-progress { margin-top: 1px; color: var(--muted); font-size: 12px; }
+.daily-task.completed { border-color: #cddfd1; background: var(--success-soft); }
+.daily-task.claimed { opacity: .75; }
+.study-companion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid #d8ded9;
+  border-radius: var(--radius-md);
+  background: #f5f8f5;
+}
+.companion-pet { width: 48px; height: 48px; object-fit: contain; flex: 0 0 auto; }
+.companion-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.companion-copy strong { color: var(--text); font-size: 14px; }
+
 @media (max-width: 767px) {
   .topbar { gap: 12px; padding: 9px 12px; flex-wrap: wrap; }
   .brand-text { font-size: 15px; }
@@ -580,6 +829,16 @@ tbody tr:hover td { background: #f8f7f3; }
   .loop-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   .loop-controls[hidden] { display: none; }
   .loop-controls .btn, .loop-controls .icon-btn { width: 100%; padding-left: 2px; padding-right: 2px; }
+  .game-layout { grid-template-columns: 1fr; }
+  .game-room { min-height: 360px; }
+  .room-window { width: 125px; height: 100px; right: 24px; }
+  .room-bed { width: 190px; left: 18px; bottom: 90px; }
+  .room-desk { right: 25px; bottom: 101px; width: 170px; }
+  .room-rug { left: 35%; width: 210px; }
+  .room-plant { left: 25px; }
+  .game-pet-wrap { width: 160px; height: 160px; margin-left: -80px; }
+  .room-chair { right: 78px; }
+  .pet-speech { left: 20px; right: 20px; max-width: none; }
   table { display: block; overflow-x: auto; white-space: nowrap; }
 }
 
