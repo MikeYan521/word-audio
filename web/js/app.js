@@ -1,12 +1,13 @@
 // Bootstrap: health chip + hash router.
 
-import { api } from './api.js';
-import * as home from './pages/home.js';
-import * as book from './pages/book.js';
-import * as parsePage from './pages/parse.js';
-import * as chapter from './pages/chapter.js';
-import * as word from './pages/word.js';
-import * as stats from './pages/stats.js';
+import { api } from './api.js?v=20261211-1';
+import * as home from './pages/home.js?v=20261211-1';
+import * as book from './pages/book.js?v=20261211-1';
+import * as parsePage from './pages/parse.js?v=20261211-1';
+import * as chapter from './pages/chapter.js?v=20261211-1';
+import * as word from './pages/word.js?v=20261211-1';
+import * as stats from './pages/stats.js?v=20261211-1';
+import { runUnmount } from './lifecycle.js?v=20261211-1';
 
 const view = document.getElementById('view');
 
@@ -43,6 +44,7 @@ function setActiveNav(path) {
 
 async function handleRoute() {
   const { path, params } = parseHash();
+  runUnmount();                 // 清理上一页的定时器 / 音频任务 / 事件
   setActiveNav(path);
   window.scrollTo({ top: 0 });
   for (const [pattern, handler] of routes) {
